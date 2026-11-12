@@ -17,7 +17,7 @@ export const adFindListQuery = cache(async ({ query }: AdQuery) => {
 export const adFindNewListQuery = cache(async () => {
   return await apiCall(
     apiSessionClient.api.ad.$get({
-      query: { limit: '6', sortBy: 'publishedAt', orderBy: 'desc', withoutPagination: 'true' },
+      query: { limit: '12', sortBy: 'publishedAt', orderBy: 'desc', withoutPagination: 'true' },
     }),
     adListDto,
   );
