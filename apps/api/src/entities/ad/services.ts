@@ -188,7 +188,7 @@ export async function adGetDraftService({ userId }: { userId: User['id'] }) {
     });
   }
 
-  return createdAd;
+  return { ...createdAd, breed };
 }
 
 export async function adUpdateDraftService({ userId, input }: { userId: User['id']; input: Partial<AdDraftType> }) {

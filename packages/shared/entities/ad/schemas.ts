@@ -30,6 +30,7 @@ export const AdDraftSchema = z.partial(
     price: z.number(),
     description: z.string(),
     breedName: z.string(),
+    typeName: z.string(),
     birth: z.iso.date(),
     gender: z.literal(genders),
     images: z.array(AdImageSchema).check(z.maxLength(20)),

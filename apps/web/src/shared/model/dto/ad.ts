@@ -18,6 +18,7 @@ export const adDraftDto = (
     ...data,
     breedName: 'breedName' in data ? data.breedName : data.breed.name,
     images: 'images' in data ? data.images : undefined,
+    typeName: data.breed.animalTypeName,
   };
 };
 
