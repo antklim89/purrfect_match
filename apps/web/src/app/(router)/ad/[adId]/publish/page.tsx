@@ -7,7 +7,7 @@ import { AdPublishButton } from '@/features/ad-publish';
 import { ToggleFavoriteButton } from '@/features/toggle-favorite';
 import { adFindOneQuery } from '@/shared/api/queries/ad-queries';
 import { getSession } from '@/shared/api/queries/auth-queries';
-import { apiCall, apiSessionClient } from '@/shared/lib/api-client';
+import { favoriteQuery } from '@/shared/api/queries/favorite-queries';
 import { loader } from '@/shared/lib/loader';
 import { Button, buttonVariants } from '@/shared/ui/button';
 import { ErrorComponent } from '@/shared/ui/error-component';
@@ -25,9 +25,7 @@ export default async function Page(props: PageProps<'/ad/[adId]'>) {
     promises: { params: props.params },
     key: 'favorite button',
     render: async ({ promises: { params } }) => {
-      const { data: favorite } = await apiCall(
-        apiSessionClient.api.ad[':adId'].favorite.$get({ param: { adId: params.adId } }),
-      );
+      const { data: favorite } = await favoriteQuery({ id: params.adId });
       return <ToggleFavoriteButton adId={params.adId} inFavorites={favorite != null} />;
     },
     fallback: (

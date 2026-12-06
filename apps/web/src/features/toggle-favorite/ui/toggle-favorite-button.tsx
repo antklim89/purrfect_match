@@ -6,7 +6,7 @@ import { BookmarkIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 
-import { toggleFavorite } from '@/shared/api/queries/favorite-query';
+import { toggleFavoriteMutation } from '@/shared/api/mutations/favorite-mutation';
 import { Button } from '@/shared/ui/button';
 import { Spinner } from '@/shared/ui/spinner';
 
@@ -16,7 +16,7 @@ export function ToggleFavoriteButton({ adId, inFavorites }: { adId: AdType['id']
 
   function handleToggleFavorite() {
     startTransition(async () => {
-      const { error } = await toggleFavorite({ adId, inFavorites });
+      const { error } = await toggleFavoriteMutation({ adId, inFavorites });
       if (error) toast.error(error.message, { id: adId });
       refresh();
     });
