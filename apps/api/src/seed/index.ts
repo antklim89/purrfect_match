@@ -16,8 +16,8 @@ import exoticBreed from './exotic.json' with { type: 'json' };
 import fishBreed from './fish.json' with { type: 'json' };
 import rodentBreed from './rodent.json' with { type: 'json' };
 
-const USERS_NUMBER = 100_000;
-const ADS_NUMBER = 500_000;
+const USERS_NUMBER = 2000;
+const ADS_NUMBER = 10_000;
 const contacts = [
   { number: '1 (555) 555 44 55', type: 'phone' },
   { number: '1 (555) 555 33 55', type: 'whatsapp' },
@@ -47,31 +47,33 @@ async function clearDb() {
 async function createUsers() {
   let count = USERS_NUMBER;
   const userIds: string[] = [];
-  for (let index = 0; index < USERS_NUMBER; index++) {
-    const fullName = faker.person.fullName();
-    await auth.api
-      .signUpEmail({
-        body: {
-          email:
-            index === 0
-              ? 'admin@mail.com'
-              : faker.internet.email({ firstName: fullName, lastName: faker.person.lastName() }),
-          name: faker.person.firstName(),
-          password: 'qwer1234',
-          fullName,
-          address: `${faker.location.country()}${faker.location.city()}${faker.location.streetAddress()}`,
-          description: faker.lorem.text(),
-          contacts: faker.helpers.multiple(() => ({
-            number: faker.phone.number(),
-            type: faker.helpers.arrayElement(contacts.map((i) => i.type)),
-          })),
-        },
-      })
-      .then((user) => userIds.push(user.user.id))
-      .catch(() => null);
-    console.log('User inserted', count);
-    count--;
-  }
+  await Promise.all(
+    Array.from({ length: USERS_NUMBER }, async (_, index) => {
+      const fullName = faker.person.fullName();
+      await auth.api
+        .signUpEmail({
+          body: {
+            email:
+              index === 0
+                ? 'admin@mail.com'
+                : faker.internet.email({ firstName: fullName, lastName: faker.person.lastName() }),
+            name: faker.person.firstName(),
+            password: 'qwer1234',
+            fullName,
+            address: `${faker.location.country()}${faker.location.city()}${faker.location.streetAddress()}`,
+            description: faker.lorem.text(),
+            contacts: faker.helpers.multiple(() => ({
+              number: faker.phone.number(),
+              type: faker.helpers.arrayElement(contacts.map((i) => i.type)),
+            })),
+          },
+        })
+        .then((user) => userIds.push(user.user.id))
+        .catch(() => null);
+      console.log('User inserted', count);
+      count--;
+    }),
+  );
   console.log('All users inserted');
   return userIds;
 }
@@ -117,9 +119,11 @@ async function createAd() {
       console.log('Ad inserted', count);
     }
   }
-  await db.insert(adTable).values(ads);
-  await db.insert(adImageTable).values(adImages);
-  count -= ads.length;
+  if (ads.length > 0) {
+    await db.insert(adTable).values(ads);
+    await db.insert(adImageTable).values(adImages);
+    count -= ads.length;
+  }
   console.log('All ads inserted');
 }
 

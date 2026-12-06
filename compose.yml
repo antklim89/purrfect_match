@@ -1,10 +1,48 @@
 services:
+  api:
+    image: development.cr.cloud.ru/purrfect_match_api:v1
+    build:
+      platforms:
+        - linux/amd64
+      dockerfile: ./apps/api/Dockerfile
+    container_name: api
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/postgres
+      - PORT=5000
+      - API_URL=http://localhost:5000
+      - WEB_URL=http://localhost:3000
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET}
+    restart: unless-stopped
+    ports:
+      - 5000:5000
+    networks:
+      - db
+    depends_on:
+      - db
+
+  web:
+    image: development.cr.cloud.ru/purrfect_match_web:v1
+    build:
+      platforms:
+        - linux/amd64
+      dockerfile: ./apps/web/Dockerfile
+      args:
+        - API_URL=${API_URL}
+        - WEB_URL=${WEB_URL}
+    container_name: web
+    environment:
+      - API_URL=http://localhost:5000
+      - WEB_URL=http://localhost:3000
+    ports:
+      - 3000:3000
+    depends_on:
+      - api
+
   db:
     image: postgres:18.4-alpine3.24
+    container_name: db
     restart: unless-stopped
     shm_size: 128mb
-    ports:
-      - 5432:5432
     volumes:
       - type: tmpfs
         target: /dev/shm
@@ -13,6 +51,11 @@ services:
       - database:/var/lib/postgresql
     environment:
       POSTGRES_PASSWORD: postgres
+    networks:
+      - db
+
+networks:
+  db:
 
 volumes:
   database:

@@ -21,6 +21,9 @@
     "rules": {
       "performance": {
         "noNamespaceImport": "off"
+      },
+      "correctness": {
+        "noProcessGlobal": "off"
       }
     }
   }

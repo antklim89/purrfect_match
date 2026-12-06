@@ -10,7 +10,7 @@ import { env } from './env';
 
 export const auth = betterAuth({
   trustedOrigins() {
-    return [env.WEB_URL];
+    return [env.WEB_URL, env.API_URL];
   },
   session: {
     cookieCache: {

@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   typedRoutes: true,
   turbopack: {},
-  allowedDevOrigins: ['127.0.0.1'],
+  allowedDevOrigins: ['127.0.0.1', new URL(env.WEB_URL).hostname],
   env,
   rewrites: () => [
     {

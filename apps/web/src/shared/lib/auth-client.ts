@@ -2,7 +2,7 @@ import { createAuthClient } from 'better-auth/react';
 
 import { env } from './env';
 
-const baseURL = typeof window === 'undefined' ? env.API_URL : env.WEB_URL;
+const baseURL = typeof window === 'undefined' ? env.API_URL : undefined;
 
 export const authClient = createAuthClient({
   baseURL,

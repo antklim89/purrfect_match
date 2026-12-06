@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/.git
+**/.env*
+**/.vscode
+**/.idea
+**/coverage
+**/*.log
+**/.DS_Store
+**/dist
+**/build
+**/out
